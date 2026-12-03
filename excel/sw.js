@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-excel-82edbd176f', SHELL = ["/excel/assets/site.css?v=36eb89c45d", "/excel/assets/site.js?v=9977d20129", "/excel/icons/logo-light.webp", "/excel/icons/logo-dark.webp"];
+const CACHE = 'syg-m-excel-23cd7003ad', SHELL = ["/excel/assets/site.css?v=a92f723151", "/excel/assets/site.js?v=9977d20129", "/excel/icons/logo-light.webp", "/excel/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-excel-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

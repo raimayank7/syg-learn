@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-classroom-82edbd176f', SHELL = ["/classroom/assets/site.css?v=36eb89c45d", "/classroom/assets/site.js?v=9977d20129", "/classroom/icons/logo-light.webp", "/classroom/icons/logo-dark.webp"];
+const CACHE = 'syg-m-classroom-23cd7003ad', SHELL = ["/classroom/assets/site.css?v=a92f723151", "/classroom/assets/site.js?v=9977d20129", "/classroom/icons/logo-light.webp", "/classroom/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-classroom-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
